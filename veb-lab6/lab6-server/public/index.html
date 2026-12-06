@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Резюме | Гудаш Максим (Лаб 6)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Шапка резюме -->
+  <header id="main-header">
+    <div>
+      <h1>Гудаш Максим Миколайович</h1>
+      <p class="subtitle">Студент спеціальності «Кібербезпека» | DevSecOps & Linux Enthusiast</p>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">🌙 Нічна тема</button>
+      <button id="open-modal" class="theme-btn" type="button">✉️ Зворотний зв'язок</button>
+      <span class="badge-status">Open to Work / Projects</span>
+    </div>
+  </header>
+
+  <!-- Головна сітка -->
+  <main class="cv-grid-container">
+    
+    <!-- Ліва колонка -->
+    <aside class="left-column">
+      <section class="card">
+        <h2>Контакти</h2>
+        <ul class="contact-list">
+          <li><strong>Email:</strong> <a href="mailto:maksym.hudash@lpnu.ua">maksym.hudash@lpnu.ua</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/fleshkaaa" target="_blank">github.com/fleshkaaa</a></li>
+          <li><strong>Локація:</strong> Львівська обл., Україна</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Технічні навички</h2>
+        <ul class="skills-list">
+          <li>Linux (Kali, Mint, Ubuntu Server)</li>
+          <li>Docker, Portainer, Tailscale, Netdata</li>
+          <li>Python (CVE-аналізатори, автоматизація), C#</li>
+          <li>Мережева безпека (Nmap, Cisco Packet Tracer)</li>
+          <li>Апаратна безпека (ESP32-S3, RF/NFC модулі)</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Права колонка -->
+    <div class="right-column">
+      <section class="card">
+        <h2>Досвід та проєкти</h2>
+        <div class="job-item">
+          <h3>Адміністрування домашнього сервера (HomeLab)</h3>
+          <p>Налаштування та підтримка Ubuntu Server, розгортання ізольованих сервісів у Docker-контейнерах, моніторинг навантаження через Netdata та організація захищеного віддаленого доступу через VPN Tailscale.</p>
+        </div>
+        <div class="job-item">
+          <h3>Розробка скриптів безпеки та DIY-пристроїв</h3>
+          <p>Написання Python-скриптів для автоматичного аудиту встановлених пакетів Linux за базою вразливостей NVD CVE. Проєктування портативного пристрою тестування безпеки на базі мікроконтролера ESP32-S3.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Освіта</h2>
+        <div class="edu-item">
+          <h3>Національний університет «Львівська політехніка»</h3>
+          <p>Інститут комп'ютерних технологій, автоматики та метрології (ІКТА), кафедра «Захист інформації». Група КБ-205, спеціальність 125 «Кібербезпека».</p>
+        </div>
+      </section>
+
+      <!-- Секція відгуків із сервера (Fetch API) -->
+      <section class="card">
+        <h2>Відгуки попередніх роботодавців</h2>
+        <div id="comments-container" class="comments-list">
+          <p>Завантаження відгуків...</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Модальне вікно форми зворотного зв'язку (з'являється через 1 хв) -->
+  <div id="feedback-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="close-btn" type="button">&times;</button>
+      <h2>Зворотний зв'язок</h2>
+      <p class="modal-desc">Залиште свої контакти, і я зв'яжуся з вами найближчим часом.</p>
+      
+      <form id="feedback-form" class="feedback-form" novalidate>
+        <label>
+          Ім'я:
+          <input type="text" name="name" required maxlength="100" placeholder="Ваше ім'я">
+        </label>
+        <label>
+          Email:
+          <input type="email" name="email" required maxlength="254" placeholder="example@mail.com">
+        </label>
+        <label>
+          Тема:
+          <input type="text" name="subject" required maxlength="150" placeholder="Тема звернення">
+        </label>
+        <label>
+          Оцінка (1–5):
+          <input type="number" name="rating" required min="1" max="5" step="1" placeholder="5">
+        </label>
+        <label>
+          Повідомлення:
+          <textarea name="message" rows="4" required maxlength="2000" placeholder="Ваш текст..."></textarea>
+        </label>
+        <button type="submit" class="submit-btn">Надіслати</button>
+        <p id="form-status" class="form-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Підвал із даними з localStorage -->
+  <footer id="main-footer">
+    <p>&copy; 2026 Гудаш М.М. Лабораторна робота №6 з Node.js.</p>
+    <div id="system-info" class="system-info"></div>
+  </footer>
+
+  <!-- Підключення JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
